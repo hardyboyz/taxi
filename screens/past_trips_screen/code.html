@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Past Trips</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1C2630",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-slate-900 dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em] flex-1">Your Trips</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[48px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">tune</span>
+</button>
+</div>
+</div>
+<!-- Profile Stats -->
+<div class="flex flex-wrap gap-3 px-4 py-4">
+<!-- Stat 1 -->
+<div class="flex min-w-[100px] flex-1 basis-[fit-content] flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 items-start shadow-sm">
+<p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight">12</p>
+<div class="flex items-center gap-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Rides this month</p>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="flex min-w-[100px] flex-1 basis-[fit-content] flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 items-start shadow-sm">
+<p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight">4.9</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Avg Rating</p>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="flex min-w-[100px] flex-1 basis-[fit-content] flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 items-start shadow-sm">
+<p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight">$342</p>
+<div class="flex items-center gap-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Spent</p>
+</div>
+</div>
+</div>
+<!-- Section Title -->
+<div class="px-4 py-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Recent Activity</h3>
+</div>
+<!-- List Items (Trip Cards) -->
+<div class="flex flex-col gap-3 px-4 pb-4">
+<!-- Trip Item 1 -->
+<div class="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 shadow-sm active:scale-[0.99] transition-transform cursor-pointer">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-3 mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" style="font-size: 18px;">calendar_today</span>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Oct 24 • 5:30 PM</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded">Completed</span>
+</div>
+</div>
+<div class="flex gap-4">
+<!-- Map Thumbnail -->
+<div class="relative shrink-0 overflow-hidden rounded-lg w-20 h-20 bg-slate-200 dark:bg-slate-700">
+<img class="h-full w-full object-cover" data-alt="Map snapshot of downtown city streets with route line" data-location="Downtown City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9BVBEYV0i06duiBu7utmwZKxou6ts3EuX-3ZXe0LlezF4HqZZM8OK-sjI6GIzz1UhVqoQ0QiL2mPKLVIXkM8ah8fRKJt_0ePE9XuPw-8sP53sMeE0DguRxrKu0IT7Dy5r7O0ewGSBYPcDe-w6pcvb3vyIGpFi_GwGK6VAyV9jpKPRPEJmCOZc-0xwuSH1b17kd76HSRhcALDsRoPwH8m2WBtfAvpvvNfi3mwq9uZ0VI25c2s6d9WqhUIimJio-ey1Q9_ehUdj8tMb"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<!-- Trip Details -->
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex items-start gap-2 mb-1">
+<div class="flex flex-col items-center gap-0.5 mt-1.5">
+<div class="w-2 h-2 rounded-full bg-slate-400"></div>
+<div class="w-0.5 h-3 bg-slate-300 dark:bg-slate-600"></div>
+<div class="w-2 h-2 rounded-sm bg-primary"></div>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Home</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1 mb-1">123 Maple Street</p>
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Downtown Office</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1">456 Commerce Blvd</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex flex-col items-end justify-between shrink-0">
+<p class="text-primary text-lg font-bold">$24.50</p>
+<span class="material-symbols-outlined text-slate-400" style="font-size: 24px;">chevron_right</span>
+</div>
+</div>
+<!-- Footer: Rating -->
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs text-slate-500 font-medium">Driver: Michael</span>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Rebook</button>
+</div>
+</div>
+<!-- Trip Item 2 -->
+<div class="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 shadow-sm active:scale-[0.99] transition-transform cursor-pointer">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-3 mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" style="font-size: 18px;">calendar_today</span>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Oct 22 • 8:15 AM</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded">Completed</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="relative shrink-0 overflow-hidden rounded-lg w-20 h-20 bg-slate-200 dark:bg-slate-700">
+<img class="h-full w-full object-cover" data-alt="Map snapshot showing route from airport to residential area" data-location="Airport Area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVeHOPVsRtOvJNErESI-BRDeci9N6-JeVuIblZ-fKR8X7jaYEbYm-TryENOEIIRusZRDIdSNOF1Uv3ioWHJ5ulhAITk0rjBM_zERsP_FDmjOzVOEUzoo7F-15AiUZ8auwI-Ar2iZmPeZFmeChJt5Xe3Gr-V08aBjokeoqYAZtPaBgRtWg18ErI-TnwR8HmpwxAUvEzlVD3icr1EHgrAWrpBCClCxpSMIoqKslVQuh3AjzmakvG1JnnFGqbTvz-kyhOcSK4jf4BTdXx"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex items-start gap-2 mb-1">
+<div class="flex flex-col items-center gap-0.5 mt-1.5">
+<div class="w-2 h-2 rounded-full bg-slate-400"></div>
+<div class="w-0.5 h-3 bg-slate-300 dark:bg-slate-600"></div>
+<div class="w-2 h-2 rounded-sm bg-primary"></div>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Airport Terminal 1</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1 mb-1">International Arrivals</p>
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Home</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1">123 Maple Street</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<p class="text-primary text-lg font-bold">$45.00</p>
+<span class="material-symbols-outlined text-slate-400" style="font-size: 24px;">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<span class="text-xs text-slate-500 font-medium">Driver: Sarah</span>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Rebook</button>
+</div>
+</div>
+<!-- Trip Item 3 (Different Status) -->
+<div class="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 shadow-sm opacity-80 active:scale-[0.99] transition-transform cursor-pointer">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-3 mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" style="font-size: 18px;">calendar_today</span>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Oct 20 • 11:00 PM</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold px-2 py-1 rounded">Cancelled</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="relative shrink-0 overflow-hidden rounded-lg w-20 h-20 bg-slate-200 dark:bg-slate-700">
+<img class="h-full w-full object-cover grayscale" data-alt="Map snapshot of city nightlife district" data-location="Bar District" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs1G-yxfk_0KK5IOWj0e3fYvh92VSwGf1MlJpRiXpptsUBSln1oIyVi1NG-p_V8QLqzJvZknWQ-v6Uv7QApOrS9hjFfYAnbkCziDbcOEGtdZt232_UOFY5Ws5H_9CmVL-zjkJTiszYejdtLpdxiXCl_buUg9GX8yfPIpH-RBc05-ai-sgd_EegevaJ3C-ZDJPbhYpqUqIhlwvF3oVwit_CuQRZYZPeQgur9KpWgp1iNULj-EHcjWC1VdYiO8M3ZMT1EP6FFpyI99TN"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex items-start gap-2 mb-1">
+<div class="flex flex-col items-center gap-0.5 mt-1.5">
+<div class="w-2 h-2 rounded-full bg-slate-400"></div>
+<div class="w-0.5 h-3 bg-slate-300 dark:bg-slate-600"></div>
+<div class="w-2 h-2 rounded-sm bg-slate-400"></div>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Bar District</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1 mb-1">Main Street</p>
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Home</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1">123 Maple Street</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<p class="text-slate-400 dark:text-slate-500 text-lg font-bold line-through">$0.00</p>
+<span class="material-symbols-outlined text-slate-400" style="font-size: 24px;">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-1">
+<div class="flex items-center gap-1.5">
+<span class="text-xs text-slate-500 font-medium italic">You cancelled this ride</span>
+</div>
+<button class="text-slate-500 text-sm font-bold hover:underline">Details</button>
+</div>
+</div>
+<!-- Trip Item 4 -->
+<div class="flex flex-col gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-surface-light dark:bg-surface-dark p-4 shadow-sm active:scale-[0.99] transition-transform cursor-pointer">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 pb-3 mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" style="font-size: 18px;">calendar_today</span>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Oct 18 • 9:30 AM</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold px-2 py-1 rounded">Completed</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="relative shrink-0 overflow-hidden rounded-lg w-20 h-20 bg-slate-200 dark:bg-slate-700">
+<img class="h-full w-full object-cover" data-alt="Map snapshot of a long distance highway route" data-location="Suburbs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsDhiR5CrS63cuQrru4ug0K8ldiHBIQTFEgN_gs2-iCJ7Rpt_FbxJW3X5O9y7-A-CkKQn06oDzaGhiu92TnWj9V8ibmukvki4YlOivnuI7jPYuSKn4qBsC2cQ2NdzzxuvJMno1o7e1W5j9o8f9ZiU4ORzGo6NQb_gSIZQDkd27WZJ7B6-tQf3vhFC6U5N_Rg2hZfAVtwn3kPHYVREmoayMjM1Xt3n-CBpKTT-qNJ3Wm-PVcpMlijCXef3Kd3fslFGqk418Gnqy7WL5"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex items-start gap-2 mb-1">
+<div class="flex flex-col items-center gap-0.5 mt-1.5">
+<div class="w-2 h-2 rounded-full bg-slate-400"></div>
+<div class="w-0.5 h-3 bg-slate-300 dark:bg-slate-600"></div>
+<div class="w-2 h-2 rounded-sm bg-primary"></div>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">Suburban Mall</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1 mb-1">West Wing Entrance</p>
+<p class="text-slate-900 dark:text-white text-sm font-semibold leading-tight line-clamp-1">City Center</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs leading-normal line-clamp-1">Central Plaza</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between shrink-0">
+<p class="text-primary text-lg font-bold">$32.10</p>
+<span class="material-symbols-outlined text-slate-400" style="font-size: 24px;">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/50 mt-1">
+<div class="flex items-center gap-1.5">
+<div class="flex items-center text-yellow-500">
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-size: 16px; font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs text-slate-500 font-medium">Driver: David</span>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Rebook</button>
+</div>
+</div>
+</div>
+<div class="h-20 w-full"></div> <!-- Spacer for scrolling -->
+</div>
+</body></html>

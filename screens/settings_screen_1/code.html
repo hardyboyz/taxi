@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1C252E", /* Slightly lighter than background-dark for list items */
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-10 flex items-center justify-between px-4 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Settings</h1>
+<div class="size-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar pb-10">
+<!-- Profile Header -->
+<section class="flex flex-col items-center justify-center pt-6 pb-8 px-4">
+<div class="relative mb-4 group cursor-pointer">
+<div class="size-28 rounded-full bg-cover bg-center border-4 border-surface-light dark:border-surface-dark shadow-lg" data-alt="Portrait of a smiling young man, John Doe" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzLYADsoZLRCGgB67BKxOyEnieufnQj7x-ZhURE8I3fYVm8a0EL1RzO4FVNxKPqvxourMNOKK30IPx5hV-ocV5FMI2YjeDb0Nrcrznp-SihEV0nrCpmm-SS-O-iuMFBYhIrCVLbIDEcZ-GlJGlTdIzPfmpMMoaNGLKEStzCOozmwim89_QjLNWfiI01nELmbqPjaldk4uOB8UalY1fet0fZTWgfVcM6zZd-gMUMQ1S6nzr9d-Z7UAhTWVaWEchoOo0UI_QFEh9UhLY');">
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1.5 border-4 border-background-light dark:border-background-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</div>
+</div>
+<h2 class="text-2xl font-bold text-center mb-1">John Doe</h2>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/20">
+<span class="material-symbols-outlined text-yellow-400 text-[18px] fill-1">star</span>
+<span class="text-yellow-600 dark:text-yellow-400 font-medium text-sm">4.9 Rating</span>
+</div>
+</section>
+<!-- Group: Account -->
+<div class="px-4 mb-6">
+<h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Account</h3>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Edit Profile -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Edit Profile</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Name, Phone, Email</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+<!-- Saved Places -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Saved Places</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Group: Payment -->
+<div class="px-4 mb-6">
+<h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Payment</h3>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Payment Methods -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Payment Methods</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Visa ending in 4242</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+<!-- Ride History -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Ride History</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Group: Preferences -->
+<div class="px-4 mb-6">
+<h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Preferences</h3>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Notifications (Toggle) -->
+<div class="flex items-center gap-4 p-4 w-full justify-between">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Push Notifications</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span aria-hidden="true" class="translate-x-5 inline-block size-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</div>
+</div>
+<div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+<!-- Privacy -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Privacy &amp; Security</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+<!-- Language -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Language</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">English (US)</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Group: Support -->
+<div class="px-4 mb-8">
+<h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Support</h3>
+<div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+<!-- Help Center -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">help</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Help Center</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+<!-- Report Issue -->
+<button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+<span class="material-symbols-outlined">report_problem</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-medium truncate">Report an Issue</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-4 pb-8 flex flex-col items-center gap-4">
+<button class="w-full py-4 rounded-xl border border-red-500/20 bg-red-500/10 text-red-500 font-bold text-base hover:bg-red-500/20 transition-colors">
+                    Log Out
+                </button>
+<p class="text-xs text-gray-500 dark:text-gray-600 font-medium">Version 2.4.1 (Build 2045)</p>
+</div>
+</main>
+</div>
+</body></html>

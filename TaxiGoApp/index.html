@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxiGo - Online Taxi Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .mobile-container {
+            max-width: 375px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark">
+    <div class="mobile-container bg-background-dark">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="relative flex h-screen w-full flex-col overflow-hidden bg-background-dark">
+            <!-- Background Image Layer -->
+            <div class="absolute inset-0 z-0">
+                <img alt="City street at night with blurry car lights in motion" class="h-full w-full object-cover object-center opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARM6cMTvAlvaZg521iIWyQloJa2K9WFxhlfa9wpY3MNnb5xoJ5QJAbfpEIE_mLhCCje5A-btD9kvzykm3sfQrBI_N5wvdVHbVPtvglsFsZ2aoke4EUodSrpM91tdT6ag90jVGKsgKL_lyAJOgJDCVqByIG2Q-beXoVYh8lDNZftjhgxHciGIe3T7F6eyNZb07aajZsd-XFzB7_WEoup6qJnmxATtMC6IFpbao4aogtNDTwNHAMVxJ9kpRJbnNuRLrdDPblUdD-NXIw"/>
+                <!-- Gradient Overlay for Readability -->
+                <div class="absolute inset-0 bg-gradient-to-b from-background-dark/40 via-background-dark/70 to-background-dark/95"></div>
+            </div>
+            <!-- Content Layer -->
+            <div class="relative z-10 flex h-full w-full flex-col justify-between p-6 pb-10 pt-16">
+                <!-- Top Section: Branding -->
+                <div class="flex flex-col items-center justify-center flex-grow pt-10">
+                    <!-- Logo Container -->
+                    <div class="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary shadow-lg shadow-primary/30">
+                        <span class="material-symbols-outlined text-4xl text-white">local_taxi</span>
+                    </div>
+                    <!-- Headline -->
+                    <h1 class="text-center text-[40px] font-extrabold leading-tight tracking-tight text-white drop-shadow-sm">
+                        TaxiGo
+                    </h1>
+                    <!-- Subheading -->
+                    <p class="mt-2 text-center text-lg font-medium text-gray-200 opacity-90">
+                        Safe. Fast. Everywhere.
+                    </p>
+                </div>
+                <!-- Bottom Section: Actions -->
+                <div class="flex w-full flex-col items-center gap-4">
+                    <!-- Primary Button -->
+                    <button onclick="showLoginScreen()" class="flex h-14 w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-primary px-5 text-white shadow-lg shadow-primary/20 transition-transform active:scale-[0.98]">
+                        <span class="text-lg font-bold tracking-[0.015em]">Get Started</span>
+                    </button>
+                    <!-- Secondary Link -->
+                    <p class="mt-2 text-center text-sm font-normal text-[#9dabb9]">
+                        Already have an account? 
+                        <a onclick="showLoginScreen()" class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-all cursor-pointer">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login/Sign Up Screen -->
+        <div id="login-screen" class="hidden relative min-h-screen flex-col bg-background-dark">
+            <!-- Hero Section -->
+            <div class="relative h-64 w-full bg-cover bg-center shrink-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAO57ZzffwjwapZ6NQtS8n1ztPR9jHoEMa3MJihQ2HQtdKoLSum7xE8Owr1AiOlWb2TlZdba4n7LHCwMa2sA7pVuAHJVAGeuASOHcmOeHDQ744PDt1-xfVrRNfH6h4LwePxWsmmYso7-sKYrpyZ9ZhfXFVcamoFiHzL9csEA-DQK7VcdQegg4WUWQdM8NkRQaoMYWs34H4y0bgEkzNRAM2pW3AXy_c1Ovyxq_i41xYuSXYFFPLJYG8cQV6jcj44fqADuvtyAGyQ3By');">
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/60 to-transparent"></div>
+                <!-- Navigation Header -->
+                <div class="absolute top-0 left-0 right-0 flex items-center justify-between p-4 z-10">
+                    <button onclick="showWelcomeScreen()" class="flex size-10 items-center justify-center rounded-full bg-background-dark/40 backdrop-blur-md text-white hover:bg-background-dark/60 transition-colors">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                </div>
+                <!-- Branding / Logo Area -->
+                <div class="absolute bottom-6 left-4 right-4 z-10">
+                    <div class="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/30 text-white">
+                        <span class="material-symbols-outlined text-3xl">local_taxi</span>
+                    </div>
+                    <h1 class="text-3xl font-bold tracking-tight text-white leading-tight">Your Ride Awaits</h1>
+                    <p class="text-gray-400 text-sm font-medium mt-1">Get where you need to go, safely.</p>
+                </div>
+            </div>
+            <!-- Main Content Form Area -->
+            <div class="flex flex-1 flex-col px-4 pt-4 pb-8">
+                <!-- Segmented Control (Toggle) -->
+                <div class="mb-6 rounded-xl bg-[#1c2127] p-1 flex shadow-inner border border-[#283039]">
+                    <label class="flex-1 cursor-pointer relative group">
+                        <input checked="" class="peer sr-only" name="auth_mode" type="radio" value="login"/>
+                        <div class="flex h-10 items-center justify-center rounded-lg text-gray-400 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all duration-300 text-sm font-semibold">
+                            Log In
+                        </div>
+                    </label>
+                    <label class="flex-1 cursor-pointer relative group">
+                        <input class="peer sr-only" name="auth_mode" type="radio" value="signup"/>
+                        <div class="flex h-10 items-center justify-center rounded-lg text-gray-400 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all duration-300 text-sm font-semibold">
+                            Sign Up
+                        </div>
+                    </label>
+                </div>
+                <!-- Inputs -->
+                <div class="flex flex-col gap-4">
+                    <!-- Email/Phone Input -->
+                    <div class="group">
+                        <label class="block text-xs font-semibold text-gray-400 mb-1.5 ml-1">Email or Phone</label>
+                        <div class="relative flex w-full items-center rounded-xl border border-[#3b4754] bg-[#1c2127] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                            <div class="flex h-full w-12 items-center justify-center text-gray-400">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <input class="flex w-full flex-1 bg-transparent py-4 pr-4 text-base text-white placeholder-gray-500 focus:outline-none" placeholder="example@email.com"/>
+                        </div>
+                    </div>
+                    <!-- Password Input -->
+                    <div class="group">
+                        <label class="block text-xs font-semibold text-gray-400 mb-1.5 ml-1">Password</label>
+                        <div class="relative flex w-full items-center rounded-xl border border-[#3b4754] bg-[#1c2127] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                            <div class="flex h-full w-12 items-center justify-center text-gray-400">
+                                <span class="material-symbols-outlined">lock</span>
+                            </div>
+                            <input class="flex w-full flex-1 bg-transparent py-4 pr-12 text-base text-white placeholder-gray-500 focus:outline-none" placeholder="••••••••" type="password"/>
+                            <button class="absolute right-0 top-0 bottom-0 flex w-12 items-center justify-center text-gray-400 hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Helper Links -->
+                    <div class="flex items-center justify-end">
+                        <a class="text-sm font-semibold text-primary hover:text-blue-400 transition-colors" href="#">Forgot Password?</a>
+                    </div>
+                    <!-- Primary Button -->
+                    <button onclick="showMapScreen()" class="mt-2 flex w-full items-center justify-center rounded-xl bg-primary py-4 text-base font-bold text-white shadow-lg shadow-primary/20 hover:bg-blue-600 active:scale-[0.98] transition-all">
+                        Log In
+                    </button>
+                </div>
+                <!-- Social Login Divider -->
+                <div class="my-8 flex items-center gap-4">
+                    <div class="h-px flex-1 bg-[#3b4754]"></div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Or continue with</span>
+                    <div class="h-px flex-1 bg-[#3b4754]"></div>
+                </div>
+                <!-- Social Buttons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center gap-2 rounded-xl border border-[#3b4754] bg-[#1c2127] py-3.5 text-white hover:bg-[#283039] hover:border-gray-500 transition-all active:scale-[0.98]">
+                        <svg class="h-5 w-5 fill-white" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"></path></svg>
+                        <span class="text-sm font-semibold">Facebook</span>
+                    </button>
+                    <button class="flex items-center justify-center gap-2 rounded-xl border border-[#3b4754] bg-[#1c2127] py-3.5 text-white hover:bg-[#283039] hover:border-gray-500 transition-all active:scale-[0.98]">
+                        <svg class="h-5 w-5 fill-white" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path></svg>
+                        <span class="text-sm font-semibold">Google</span>
+                    </button>
+                </div>
+                <!-- Footer Links -->
+                <div class="mt-auto pt-8 pb-4">
+                    <p class="text-center text-xs text-gray-500 leading-relaxed">
+                        By continuing, you agree to our 
+                        <a class="text-gray-300 hover:text-white hover:underline transition-colors" href="#">Terms of Service</a> 
+                        and 
+                        <a class="text-gray-300 hover:text-white hover:underline transition-colors" href="#">Privacy Policy</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Screen -->
+        <div id="map-screen" class="hidden relative h-screen w-full bg-background-dark">
+            <!-- Full Screen Map Background -->
+            <div class="absolute inset-0 w-full h-full z-0">
+                <!-- Map Image with dark overlay for better contrast -->
+                <div class="w-full h-full bg-cover bg-center relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBuwbEe9cNaTaqwN824eo1pIYqRWABcTBkkZDMPA6fMDr9kmsC5O0ZKE-W4KBZeNTw-0jRXnYte4M_PnLCo1NsywDbEM4LJ0syGVnR-nsE8wJrIfy7-EX4vxWMrn05GvkyqYyZUZb-3K2MQOLkEpJYJ9LNkBzF_zL0y-neE2MuISkVmOih6Euc1j3mOLqikQ28tTL5k2ZPgz3Mdq_nkHbsI4X8lLiHIxtP3QwQ7Gn1zKN6XHIxgnSA1lmDR1z-dsyHoijXoUoNSlPNC");'>
+                    <!-- Dark Overlay Tint -->
+                    <div class="absolute inset-0 bg-[#101922]/80 mix-blend-multiply"></div>
+                    <div class="absolute inset-0 bg-[#101922]/40"></div>
+                    <!-- Route Line Simulation (SVG Overlay) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 180 350 Q 220 300 280 280 T 350 200" fill="none" stroke="#137fec" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="4"></path>
+                    </svg>
+                    <!-- User Location (Pulsing Dot) -->
+                    <div class="absolute top-[55%] left-[45%] transform -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-primary/20 rounded-full animate-ping absolute"></div>
+                        <div class="w-4 h-4 bg-primary border-2 border-white rounded-full shadow-glow relative z-20"></div>
+                    </div>
+                    <!-- Nearby Cars -->
+                    <div class="absolute top-[30%] left-[20%] p-1.5 bg-surface-dark/80 backdrop-blur-sm rounded-full shadow-lg transform rotate-12">
+                        <span class="material-symbols-outlined text-white/80 text-[16px]">local_taxi</span>
+                    </div>
+                    <div class="absolute top-[40%] right-[30%] p-1.5 bg-surface-dark/80 backdrop-blur-sm rounded-full shadow-lg transform -rotate-45">
+                        <span class="material-symbols-outlined text-white/80 text-[16px]">directions_car</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Floating Top Bar -->
+            <div class="absolute top-0 left-0 right-0 z-10 pt-12 px-5 flex justify-between items-start pointer-events-none">
+                <!-- Menu Button -->
+                <button onclick="showSettingsScreen()" class="pointer-events-auto flex items-center justify-center w-10 h-10 bg-surface-dark/90 backdrop-blur-md rounded-full shadow-lg border border-white/5 active:scale-95 transition-transform text-white">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <!-- Notification/Status Pill -->
+                <div class="pointer-events-auto flex items-center gap-2 bg-surface-dark/90 backdrop-blur-md px-3 py-2 rounded-full shadow-lg border border-white/5">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span class="text-xs font-semibold tracking-wide">Looking for rides</span>
+                </div>
+                <!-- Profile/Settings -->
+                <button onclick="showSettingsScreen()" class="pointer-events-auto w-10 h-10 rounded-full overflow-hidden border-2 border-surface-dark shadow-lg">
+                    <img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP0-EDvMdSdZLi5yLaEj605v1OcKi2rrmEoFjURc3YUyw9qZJrm3UbafQ_uzoJHzhV92VklHf9vvHovQ4bvXd0RdPUjTGZdG5qe2O8SWPEqSx1rbXE4B4u6PWb9b9JlS4bkcBhFdyHN344vJgk6QN-7A3r8fQhuGc6fkVHIKDIviFwcNrLRRpokrjEx_kkEUPF9p6zPPe1GQ9t1m3QypTRsvYOfrizY0RIPL1oFqrGeIzOs3hu-UsXH2WXlpXLG1A8t7YIPldMCFKd"/>
+                </button>
+            </div>
+            <!-- Map Controls (Recenter) -->
+            <div class="absolute bottom-[58%] right-5 z-10 flex flex-col gap-3">
+                <button class="flex items-center justify-center w-12 h-12 bg-surface-dark text-primary rounded-full shadow-lg border border-white/5 active:bg-surface-dark/80 transition-colors">
+                    <span class="material-symbols-outlined">my_location</span>
+                </button>
+            </div>
+            <!-- Bottom Sheet / Interaction Area -->
+            <div class="absolute bottom-0 left-0 right-0 z-20 bg-surface-dark rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.4)] border-t border-white/5 flex flex-col max-h-[85vh]">
+                <!-- Drag Handle -->
+                <div class="w-full flex justify-center pt-3 pb-2">
+                    <div class="w-12 h-1.5 bg-white/20 rounded-full"></div>
+                </div>
+                <!-- Scrollable Content -->
+                <div class="flex-1 overflow-y-auto overflow-x-hidden pb-8 px-5">
+                    <!-- Route Input Section -->
+                    <div class="mt-2 mb-6 relative">
+                        <!-- Connecting Line Visual -->
+                        <div class="absolute left-[22px] top-[26px] bottom-[26px] w-0.5 bg-white/10 z-0"></div>
+                        <div class="flex flex-col gap-3">
+                            <!-- From -->
+                            <div class="relative group">
+                                <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-primary">
+                                    <span class="material-symbols-filled text-[12px] leading-none">radio_button_checked</span>
+                                </div>
+                                <input class="w-full h-12 bg-input-dark text-white text-sm font-medium pl-10 pr-4 rounded-xl border-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/30" readonly="" type="text" value="Current Location"/>
+                            </div>
+                            <!-- To -->
+                            <div class="relative group">
+                                <div class="absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white">
+                                    <span class="material-symbols-filled text-[12px] leading-none">location_on</span>
+                                </div>
+                                <input onclick="showTripConfirmationScreen()" class="w-full h-12 bg-input-dark text-white text-sm font-medium pl-10 pr-4 rounded-xl border-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/30" type="text" value="San Francisco Intl. Airport"/>
+                                <!-- Clear button -->
+                                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-lg">close</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Saved Places Chips -->
+                    <div class="flex gap-3 overflow-x-auto no-scrollbar mb-6 -mx-5 px-5">
+                        <button class="flex items-center gap-2 h-9 px-4 bg-input-dark rounded-lg whitespace-nowrap border border-white/5 active:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-sm">home</span>
+                            <span class="text-sm font-medium">Home</span>
+                        </button>
+                        <button class="flex items-center gap-2 h-9 px-4 bg-input-dark rounded-lg whitespace-nowrap border border-white/5 active:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-sm">work</span>
+                            <span class="text-sm font-medium">Work</span>
+                        </button>
+                        <button class="flex items-center gap-2 h-9 px-4 bg-input-dark rounded-lg whitespace-nowrap border border-white/5 active:bg-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-sm">fitness_center</span>
+                            <span class="text-sm font-medium">Gym</span>
+                        </button>
+                    </div>
+                    <!-- Ride Selection Header -->
+                    <div class="flex items-end justify-between mb-3">
+                        <h3 class="text-lg font-bold text-white">Choose a ride</h3>
+                        <span class="text-xs text-white/50 font-medium">Sorted by price</span>
+                    </div>
+                    <!-- Vehicle Carousel -->
+                    <div class="flex flex-col gap-3 mb-6">
+                        <!-- Economy Option (Selected) -->
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-primary/10 border-2 border-primary cursor-pointer transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-12 bg-contain bg-center bg-no-repeat relative" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB49wSMbHUdc7Qzu_p47GJ9PjOZro1DpZ1XWLBzGuu9_TcCLS2reBUtrYTtN1hx3bmyp_0lh7y9jzpwkPNvztKMDZRARmhd13vf_dW23nV4OZmc4pZ5JhFaBt03soDFuA-OV6AuFZvhxtGlryTr6_SSZQnIiYgu1AT6EZJQrmNwaC6j9OBKfokfXCDScLwcyV_nWdBqrue_BhSC47vxVjDuJvEAy0V8gPcRpT7FfFKnOGP2FczGrTDcS3ZeTvlW3MgFFYrs7CtFAoQR");'>
+                                </div>
+                                <div class="flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base font-bold text-white">Standard</span>
+                                        <span class="material-symbols-outlined text-[14px] text-white/60">person</span>
+                                        <span class="text-xs text-white/60 font-medium">4</span>
+                                    </div>
+                                    <span class="text-xs text-primary font-medium">3 min away · 12:42 PM drop-off</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-lg font-bold text-white">$24.50</span>
+                                <span class="text-xs text-white/40 line-through">$28.00</span>
+                            </div>
+                        </div>
+                        <!-- Premium Option -->
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-input-dark border border-transparent hover:border-white/10 cursor-pointer transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-12 bg-contain bg-center bg-no-repeat opacity-80 grayscale" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1QHqnGw5eUNTRPzBuggU5rlI2D5OGbXQtuTjJHHlHbnd5Fm4brLVd_DMo9UsfXVvqtw41GDYuK9ocqlADgPYD5O_FUDVfQWYSJNeLGiOGdGK1ulNtJknLHIzemBYJlsEz-22bYnvW0UzEYyXRux_COpwCcJZTFrAndKVWdkbvsB26ph6ORAqi1seS0Hx0hGJ-tDW_2Kfw-ikNNtQH0J7nuG7Ez41XAVwjMnKMtP6p3YpPsBR97DsojTxDTT12-eaRfkVrEQ-yO5_C");'></div>
+                                <div class="flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base font-bold text-white">Premium</span>
+                                        <span class="material-symbols-outlined text-[14px] text-white/60">person</span>
+                                        <span class="text-xs text-white/60 font-medium">3</span>
+                                    </div>
+                                    <span class="text-xs text-white/50 font-medium">8 min away</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-lg font-bold text-white">$42.00</span>
+                            </div>
+                        </div>
+                        <!-- Van Option -->
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-input-dark border border-transparent hover:border-white/10 cursor-pointer transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-12 bg-contain bg-center bg-no-repeat opacity-80 grayscale" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0Fxc3kuWUrLKmCXjVekU_sM8WbLnIG-rzwIVDSmas_1L2vuzD5C4CKmhy1DEXgW_TfsM1ainOdzjzUnzDyVuKfjWvfteAaBygaYNudv5FGoVMvWzN3a1CxsmrAutujcElbyf8ViOalMPr51qJsbwy2wv1yPPdiCUMvFHHXHwL1PxHTmRNo4M3wFMYs0U-2wTZNP-jEM4OMpgzpRa09ZAaEXusL2cXBHkqcL2RKo4cH0mnbrVJIq4h3eW7VbbjNO0n_fFENJyZNASW");'></div>
+                                <div class="flex flex-col">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base font-bold text-white">Van Plus</span>
+                                        <span class="material-symbols-outlined text-[14px] text-white/60">person</span>
+                                        <span class="text-xs text-white/60 font-medium">6</span>
+                                    </div>
+                                    <span class="text-xs text-white/50 font-medium">12 min away</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end">
+                                <span class="text-lg font-bold text-white">$55.20</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Payment Method & CTA -->
+                    <div class="flex items-center justify-between mb-4 px-1">
+                        <div class="flex items-center gap-2 cursor-pointer">
+                            <div class="w-8 h-5 bg-white rounded flex items-center justify-center">
+                                <img alt="Mastercard logo" class="h-3 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlOifh-ZpAo8b8G9ols1AVTKF5AWaP6EccSKFJsJHq_nvapjSyw8lcBvYEGCa7WiZ93nBcC6RJBvVryzmuBdZmPPnnm0gshm3aSNFTHAZZx7NG2hOMe3bNbxv9oLu1_F2s8IIOwBjr7wvZSCcfy-bqMmrRJZWyHPZZjcVcR1xO9HdD7SReGTrwS7c44nbRQHwZRYW4rNuM4oWrvvC3IzvGOifn29L55ocPKv3sjF-e4VC49eeE1oWwECrfj030q5uB9EW3u7ZUHSOq"/>
+                            </div>
+                            <span class="text-sm font-medium text-white">**** 4242</span>
+                            <span class="material-symbols-outlined text-white/50 text-sm">expand_more</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-primary text-sm">local_offer</span>
+                            <span class="text-sm font-medium text-primary">Promo applied</span>
+                        </div>
+                    </div>
+                    <button onclick="showTripConfirmationScreen()" class="w-full bg-primary hover:bg-blue-600 text-white font-bold text-lg h-14 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                        <span>Request Standard</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <!-- Bottom safe area spacing -->
+                    <div class="h-6"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trip Confirmation Screen -->
+        <div id="trip-confirmation-screen" class="hidden relative h-screen w-full bg-background-light dark:bg-background-dark">
+            <!-- Top App Bar -->
+            <header class="absolute top-0 left-0 w-full z-20 flex items-center justify-between p-4 bg-gradient-to-b from-black/50 to-transparent">
+                <button onclick="showMapScreen()" class="flex h-10 w-10 items-center justify-center rounded-full bg-background-dark/80 dark:bg-black/40 backdrop-blur-md text-white hover:bg-black/60 transition-colors">
+                    <span class="material-symbols-outlined text-2xl">arrow_back</span>
+                </button>
+                <h2 class="text-white text-lg font-bold tracking-tight drop-shadow-md">Confirm Trip</h2>
+                <button class="flex h-10 w-10 items-center justify-center rounded-full bg-background-dark/80 dark:bg-black/40 backdrop-blur-md text-white hover:bg-black/60 transition-colors">
+                    <span class="material-symbols-outlined text-2xl">more_horiz</span>
+                </button>
+            </header>
+            <!-- Map Section (Hero) -->
+            <div class="relative w-full h-[45vh] shrink-0">
+                <div class="absolute inset-0 bg-center bg-cover bg-no-repeat" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuwbEe9cNaTaqwN824eo1pIYqRWABcTBkkZDMPA6fMDr9kmsC5O0ZKE-W4KBZeNTw-0jRXnYte4M_PnLCo1NsywDbEM4LJ0syGVnR-nsE8wJrIfy7-EX4vxWMrn05GvkyqYyZUZb-3K2MQOLkEpJYJ9LNkBzF_zL0y-neE2MuISkVmOih6Euc1j3mOLqikQ28tTL5k2ZPgz3Mdq_nkHbsI4X8lLiHIxtP3QwQ7Gn1zKN6XHIxgnSA1lmDR1z-dsyHoijXoUoNSlPNC");">
+                </div>
+                <!-- Overlay gradient to blend map into content -->
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent"></div>
+            </div>
+            <!-- Content Sheet -->
+            <div class="relative -mt-6 flex flex-1 flex-col rounded-t-3xl bg-background-light dark:bg-background-dark px-5 pt-6 pb-8 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] z-10">
+                <!-- Handle bar for visual cue -->
+                <div class="mx-auto mb-6 h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+                <!-- Route Timeline -->
+                <div class="mb-6 grid grid-cols-[32px_1fr] gap-x-3">
+                    <div class="flex flex-col items-center pt-1.5">
+                        <div class="flex h-4 w-4 items-center justify-center rounded-full border-2 border-primary bg-background-light dark:bg-background-dark">
+                            <div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+                        </div>
+                        <div class="w-0.5 grow bg-slate-200 dark:bg-slate-700 my-1"></div>
+                        <span class="material-symbols-outlined text-primary text-xl">location_on</span>
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <div class="flex flex-col">
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pick-up · 10:45 AM</p>
+                            <p class="text-base font-bold text-slate-900 dark:text-white leading-tight">123 Main Street, Downtown</p>
+                        </div>
+                        <div class="flex flex-col">
+                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Drop-off · 11:15 AM</p>
+                            <p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Terminal 4, JFK Airport</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="h-px w-full bg-slate-200 dark:bg-slate-800 mb-6"></div>
+                <!-- Stats Row -->
+                <div class="mb-6 flex gap-4">
+                    <div class="flex flex-1 flex-col gap-1 rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-2 text-primary mb-1">
+                            <span class="material-symbols-outlined text-xl">payments</span>
+                            <p class="text-xs font-bold uppercase tracking-wide">Est. Fare</p>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900 dark:text-white">$24.50 - $28.00</p>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1 rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-2 text-primary mb-1">
+                            <span class="material-symbols-outlined text-xl">schedule</span>
+                            <p class="text-xs font-bold uppercase tracking-wide">Arrival</p>
+                        </div>
+                        <p class="text-xl font-bold text-slate-900 dark:text-white">5 min away</p>
+                    </div>
+                </div>
+                <!-- Driver Info -->
+                <div class="mb-8 flex items-center justify-between rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="relative">
+                            <div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-slate-700 shadow-sm" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBX7qXe6TEnU70SSQy-QxwsFUYKy0ywIYdeNjcxFqczyhbQVWGpXX0APzyAJ4XWDn-Mi2YyF9UR1R3OJ_YpwpE6AerhEGwMTl90WHJi_eq2xktg6rcFKhhdsUZr-CJUIQQRYrBHF62Xk3RjI6LX7Hz_emAV8-2_75h7tV5ojKzpF04vdMm6PwqB7UN9MkM-2kPGc4DZZRMKvshd7jUVoE1uA-XQum6OdfbO3xRebWUKpNMU_g-uMQOx1bwjslM7Y98bXleveqApt02G');">
+                            </div>
+                            <div class="absolute -bottom-1 -right-1 flex h-6 w-10 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white shadow-md border border-white dark:border-slate-800">
+                                <span class="material-symbols-outlined text-[10px] mr-0.5 text-yellow-400">star</span>
+                                4.9
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Michael B.</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Toyota Camry</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <div class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+                            ABC-1234
+                        </div>
+                        <p class="text-xs text-slate-400 dark:text-slate-500">License Plate</p>
+                    </div>
+                </div>
+                <!-- Payment Method Selector (Compact) -->
+                <div class="mb-6 flex items-center justify-between px-1">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-8 w-10 items-center justify-center rounded bg-slate-100 dark:bg-slate-800">
+                            <span class="material-symbols-outlined text-slate-600 dark:text-slate-300 text-xl">credit_card</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-medium text-slate-900 dark:text-white">Visa ending in 4242</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Personal</span>
+                        </div>
+                    </div>
+                    <button class="text-primary text-sm font-bold hover:underline">Change</button>
+                </div>
+                <!-- Action Button -->
+                <div class="mt-auto">
+                    <button class="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary py-4 px-6 text-white shadow-lg shadow-primary/30 transition-transform active:scale-[0.98] group">
+                        <span class="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100"></span>
+                        <span class="text-lg font-bold">Confirm Ride</span>
+                        <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                    </button>
+                    <!-- Safe Area Spacer for iOS Home Indicator -->
+                    <div class="h-6 w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="hidden relative min-h-screen flex-col bg-background-light dark:bg-background-dark">
+            <header class="sticky top-0 z-10 flex items-center justify-between px-4 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+                <button onclick="showMapScreen()" class="flex items-center justify-center size-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+                </button>
+                <h1 class="text-lg font-bold tracking-tight">Settings</h1>
+                <div class="size-10"></div>
+            </header>
+            <main class="flex-1 overflow-y-auto no-scrollbar pb-10">
+                <section class="flex flex-col items-center justify-center pt-6 pb-8 px-4">
+                    <div class="relative mb-4 group cursor-pointer">
+                        <div class="size-28 rounded-full bg-cover bg-center border-4 border-surface-light dark:border-surface-dark shadow-lg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzLYADsoZLRCGgB67BKxOyEnieufnQj7x-ZhURE8I3fYVm8a0EL1RzO4FVNxKPqvxourMNOKK30IPx5hV-ocV5FMI2YjeDb0Nrcrznp-SihEV0nrCpmm-SS-O-iuMFBYhIrCVLbIDEcZ-GlJGlTdIzPfmpMMoaNGLKEStzCOozmwim89_QjLNWfiI01nELmbqPjaldk4uOB8UalY1fet0fZTWgfVcM6zZd-gMUMQ1S6nzr9d-Z7UAhTWVaWEchoOo0UI_QFEh9UhLY');">
+                        </div>
+                        <div class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1.5 border-4 border-background-light dark:border-background-dark flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl font-bold text-center mb-1">John Doe</h2>
+                    <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/20">
+                        <span class="material-symbols-outlined text-yellow-400 text-[18px] fill-1">star</span>
+                        <span class="text-yellow-600 dark:text-yellow-400 font-medium text-sm">4.9 Rating</span>
+                    </div>
+                </section>
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Account</h3>
+                    <div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">person</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Edit Profile</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">Name, Phone, Email</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Saved Places</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Payment</h3>
+                    <div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">credit_card</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Payment Methods</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">Visa ending in 4242</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">payments</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Payment Method Selection</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">Choose default for next ride</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">receipt_long</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Ride History</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Preferences</h3>
+                    <div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div class="flex items-center gap-4 p-4 w-full justify-between">
+                            <div class="flex items-center gap-4 flex-1">
+                                <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                    <span class="material-symbols-outlined">notifications</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="font-medium truncate">Push Notifications</p>
+                                </div>
+                            </div>
+                            <div class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                                <span aria-hidden="true" class="translate-x-5 inline-block size-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                            </div>
+                        </div>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">lock</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Privacy &amp; Security</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">language</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Language</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 truncate">English (US)</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2 ml-1">Support</h3>
+                    <div class="flex flex-col bg-surface-light dark:bg-surface-dark rounded-xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-800">
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">help</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Help Center</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                        <div class="h-px bg-gray-100 dark:bg-gray-700 mx-4"></div>
+                        <button class="flex items-center gap-4 p-4 w-full text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group">
+                            <div class="flex items-center justify-center size-10 rounded-lg bg-primary/10 text-primary shrink-0">
+                                <span class="material-symbols-outlined">report_problem</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium truncate">Report an Issue</p>
+                            </div>
+                            <span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="px-4 pb-8 flex flex-col items-center gap-4">
+                    <button class="w-full py-4 rounded-xl border border-red-500/20 bg-red-500/10 text-red-500 font-bold text-base hover:bg-red-500/20 transition-colors">
+                        Log Out
+                    </button>
+                    <p class="text-xs text-gray-500 dark:text-gray-600 font-medium">Version 2.4.1 (Build 2045)</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function showWelcomeScreen() {
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('trip-confirmation-screen').classList.add('hidden');
+            document.getElementById('settings-screen').classList.add('hidden');
+        }
+
+        function showLoginScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('trip-confirmation-screen').classList.add('hidden');
+            document.getElementById('settings-screen').classList.add('hidden');
+        }
+
+        function showMapScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.remove('hidden');
+            document.getElementById('trip-confirmation-screen').classList.add('hidden');
+            document.getElementById('settings-screen').classList.add('hidden');
+        }
+
+        function showTripConfirmationScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('trip-confirmation-screen').classList.remove('hidden');
+            document.getElementById('settings-screen').classList.add('hidden');
+        }
+
+        function showSettingsScreen() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('map-screen').classList.add('hidden');
+            document.getElementById('trip-confirmation-screen').classList.add('hidden');
+            document.getElementById('settings-screen').classList.remove('hidden');
+        }
+
+        // Initialize with welcome screen
+        showWelcomeScreen();
+    </script>
+</body>
+</html>

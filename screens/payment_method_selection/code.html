@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Method Selection</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar hide for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-neutral-900 dark:text-white antialiased transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
+<span class="material-symbols-outlined text-neutral-900 dark:text-white" style="font-size: 24px;">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Payment Methods</h1>
+<button class="flex h-10 items-center justify-center px-2 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
+<p class="text-primary text-base font-bold leading-normal tracking-wide">Edit</p>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-6 p-4">
+<!-- Current Method Section -->
+<section>
+<h3 class="text-neutral-500 dark:text-neutral-400 text-sm font-bold uppercase tracking-wider mb-3 px-1">Current Method</h3>
+<div class="group flex flex-col bg-white dark:bg-[#1a2634] rounded-xl overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800">
+<label class="relative flex items-center gap-4 p-4 cursor-pointer hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-colors">
+<!-- Icon -->
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-neutral-100 dark:bg-white p-1 border border-neutral-200" data-alt="Visa Card Logo">
+<img alt="Visa" class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdtQ2moQT73nNztWgFu8b4QIhQGBNghzheC8fJECd7f6zErQErrerWHGvk9lJwUpZJVRoJdDKuXX7fLtj73t4sKKYvJyGQslrZp_MNpN_twMGuBEjgfwxhgHkXSuWR9ywSG1EPpvMueeIGpwF0tyu25MphIQsWlsRgFJRC8TRoJuAY8hxBJkF7ApuBpmR7E-gF3gVC2ld8AUU3ltxQh967pjpIlSvPCmOlzeQJGL7RnmLnydRs2LgX36VB-TKsw2plbLsVnuPDp8dv"/>
+</div>
+<!-- Text -->
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-neutral-900 dark:text-white text-base font-medium leading-normal truncate">Visa •••• 4242</p>
+<p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal leading-normal truncate">Expires 12/25</p>
+</div>
+<!-- Radio Selection -->
+<div class="shrink-0 text-primary">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Hidden Input for Logic -->
+<input checked="" class="sr-only" name="payment_method" type="radio" value="visa_4242"/>
+</label>
+</div>
+</section>
+<!-- Other Methods Section -->
+<section>
+<h3 class="text-neutral-500 dark:text-neutral-400 text-sm font-bold uppercase tracking-wider mb-3 px-1">Other Methods</h3>
+<div class="flex flex-col bg-white dark:bg-[#1a2634] rounded-xl overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-100 dark:divide-neutral-700">
+<!-- Apple Pay -->
+<label class="relative flex items-center gap-4 p-4 cursor-pointer hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-colors">
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-black text-white border border-neutral-800" data-alt="Apple Pay Logo">
+<span class="material-symbols-outlined">ios</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-neutral-900 dark:text-white text-base font-medium leading-normal truncate">Apple Pay</p>
+</div>
+<div class="shrink-0 text-neutral-300 dark:text-neutral-600">
+<div class="h-5 w-5 rounded-full border-2 border-current"></div>
+</div>
+<input class="sr-only" name="payment_method" type="radio" value="apple_pay"/>
+</label>
+<!-- Mastercard -->
+<label class="relative flex items-center gap-4 p-4 cursor-pointer hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-colors">
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-neutral-100 dark:bg-white p-1 border border-neutral-200" data-alt="Mastercard Logo">
+<img alt="Mastercard" class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6N8kSyDLy5TxxhVgxCDD4qMh8h4fw6jdVRlwef2mAFt32wOSuRbeChnvsOLuIxFa0tjua_T627A7Ci8rzeNx3v9jPI-ZNKB7SVJAd1-veCod4I0a2ek5WD5kcHGzwy00iMUm9uh6cyE--3Je4rWOoa5Rs-Hheh5PsVT61_uOspXzhlsRK7inKlPBq8ZB__rpB8fdMqZKflMfamqRpWGcogMjfMS8VCJcNaCyu9a21kPa9DOn-aIdWL-aFDjLFd96S5_SQcTwNR2uC"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-neutral-900 dark:text-white text-base font-medium leading-normal truncate">Mastercard •••• 8819</p>
+<p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal leading-normal truncate">Expires 09/26</p>
+</div>
+<div class="shrink-0 text-neutral-300 dark:text-neutral-600">
+<div class="h-5 w-5 rounded-full border-2 border-current"></div>
+</div>
+<input class="sr-only" name="payment_method" type="radio" value="mastercard_8819"/>
+</label>
+<!-- Cash -->
+<label class="relative flex items-center gap-4 p-4 cursor-pointer hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-colors">
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-900" data-alt="Cash Icon">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-neutral-900 dark:text-white text-base font-medium leading-normal truncate">Cash</p>
+<p class="text-neutral-500 dark:text-neutral-400 text-sm font-normal leading-normal truncate">Pay at destination</p>
+</div>
+<div class="shrink-0 text-neutral-300 dark:text-neutral-600">
+<div class="h-5 w-5 rounded-full border-2 border-current"></div>
+</div>
+<input class="sr-only" name="payment_method" type="radio" value="cash"/>
+</label>
+</div>
+</section>
+<!-- Actions Section -->
+<section class="mt-2">
+<div class="flex flex-col gap-3">
+<!-- Add New Card -->
+<button class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-[#1a2634] border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-all active:scale-[0.99]">
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">add_card</span>
+</div>
+<div class="flex-1 text-left">
+<p class="text-primary text-base font-bold leading-normal">Add Payment Method</p>
+</div>
+<span class="material-symbols-outlined text-neutral-400 dark:text-neutral-500">chevron_right</span>
+</button>
+<!-- Add Promo Code -->
+<button class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-[#1a2634] border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-[#22303f] transition-all active:scale-[0.99]">
+<div class="flex items-center justify-center h-10 w-14 shrink-0 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400">
+<span class="material-symbols-outlined">local_offer</span>
+</div>
+<div class="flex-1 text-left">
+<p class="text-neutral-900 dark:text-white text-base font-medium leading-normal">Add Promo Code</p>
+</div>
+<span class="material-symbols-outlined text-neutral-400 dark:text-neutral-500">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Secure Footer -->
+<div class="mt-auto p-6 pb-10 flex items-center justify-center gap-2 opacity-60">
+<span class="material-symbols-outlined text-sm text-neutral-500 dark:text-neutral-400">lock</span>
+<p class="text-xs font-medium text-neutral-500 dark:text-neutral-400">Payments are secure and encrypted</p>
+</div>
+</div>
+</body></html>

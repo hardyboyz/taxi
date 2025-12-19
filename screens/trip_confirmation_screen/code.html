@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trip Confirmation Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner UI */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- Top App Bar -->
+<header class="absolute top-0 left-0 w-full z-20 flex items-center justify-between p-4 bg-gradient-to-b from-black/50 to-transparent">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-background-dark/80 dark:bg-black/40 backdrop-blur-md text-white hover:bg-black/60 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold tracking-tight drop-shadow-md">Confirm Trip</h2>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-background-dark/80 dark:bg-black/40 backdrop-blur-md text-white hover:bg-black/60 transition-colors">
+<span class="material-symbols-outlined text-2xl">more_horiz</span>
+</button>
+</header>
+<!-- Map Section (Hero) -->
+<div class="relative w-full h-[45vh] shrink-0">
+<div class="absolute inset-0 bg-center bg-cover bg-no-repeat" data-alt="Digital map showing city streets with a blue route line connecting two points" data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuwbEe9cNaTaqwN824eo1pIYqRWABcTBkkZDMPA6fMDr9kmsC5O0ZKE-W4KBZeNTw-0jRXnYte4M_PnLCo1NsywDbEM4LJ0syGVnR-nsE8wJrIfy7-EX4vxWMrn05GvkyqYyZUZb-3K2MQOLkEpJYJ9LNkBzF_zL0y-neE2MuISkVmOih6Euc1j3mOLqikQ28tTL5k2ZPgz3Mdq_nkHbsI4X8lLiHIxtP3QwQ7Gn1zKN6XHIxgnSA1lmDR1z-dsyHoijXoUoNSlPNC');">
+</div>
+<!-- Overlay gradient to blend map into content -->
+<div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent"></div>
+</div>
+<!-- Content Sheet -->
+<div class="relative -mt-6 flex flex-1 flex-col rounded-t-3xl bg-background-light dark:bg-background-dark px-5 pt-6 pb-8 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] z-10">
+<!-- Handle bar for visual cue -->
+<div class="mx-auto mb-6 h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<!-- Route Timeline -->
+<div class="mb-6 grid grid-cols-[32px_1fr] gap-x-3">
+<div class="flex flex-col items-center pt-1.5">
+<div class="flex h-4 w-4 items-center justify-center rounded-full border-2 border-primary bg-background-light dark:bg-background-dark">
+<div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+</div>
+<div class="w-0.5 grow bg-slate-200 dark:bg-slate-700 my-1"></div>
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pick-up · 10:45 AM</p>
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">123 Main Street, Downtown</p>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Drop-off · 11:15 AM</p>
+<p class="text-base font-bold text-slate-900 dark:text-white leading-tight">Terminal 4, JFK Airport</p>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-slate-200 dark:bg-slate-800 mb-6"></div>
+<!-- Stats Row -->
+<div class="mb-6 flex gap-4">
+<div class="flex flex-1 flex-col gap-1 rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined text-xl">payments</span>
+<p class="text-xs font-bold uppercase tracking-wide">Est. Fare</p>
+</div>
+<p class="text-xl font-bold text-slate-900 dark:text-white">$24.50 - $28.00</p>
+</div>
+<div class="flex flex-1 flex-col gap-1 rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined text-xl">schedule</span>
+<p class="text-xs font-bold uppercase tracking-wide">Arrival</p>
+</div>
+<p class="text-xl font-bold text-slate-900 dark:text-white">5 min away</p>
+</div>
+</div>
+<!-- Driver Info -->
+<div class="mb-8 flex items-center justify-between rounded-xl bg-white dark:bg-[#1A2633] p-4 border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="h-14 w-14 rounded-full bg-cover bg-center border-2 border-white dark:border-slate-700 shadow-sm" data-alt="Portrait of the driver smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBX7qXe6TEnU70SSQy-QxwsFUYKy0ywIYdeNjcxFqczyhbQVWGpXX0APzyAJ4XWDn-Mi2YyF9UR1R3OJ_YpwpE6AerhEGwMTl90WHJi_eq2xktg6rcFKhhdsUZr-CJUIQQRYrBHF62Xk3RjI6LX7Hz_emAV8-2_75h7tV5ojKzpF04vdMm6PwqB7UN9MkM-2kPGc4DZZRMKvshd7jUVoE1uA-XQum6OdfbO3xRebWUKpNMU_g-uMQOx1bwjslM7Y98bXleveqApt02G');">
+</div>
+<div class="absolute -bottom-1 -right-1 flex h-6 w-10 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-white shadow-md border border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-[10px] mr-0.5 text-yellow-400">star</span>
+                            4.9
+                        </div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Michael B.</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Toyota Camry</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1">
+                        ABC-1234
+                    </div>
+<p class="text-xs text-slate-400 dark:text-slate-500">License Plate</p>
+</div>
+</div>
+<!-- Payment Method Selector (Compact) -->
+<div class="mb-6 flex items-center justify-between px-1">
+<div class="flex items-center gap-3">
+<div class="flex h-8 w-10 items-center justify-center rounded bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300 text-xl">credit_card</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Visa ending in 4242</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Personal</span>
+</div>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">Change</button>
+</div>
+<!-- Action Button -->
+<div class="mt-auto">
+<button class="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary py-4 px-6 text-white shadow-lg shadow-primary/30 transition-transform active:scale-[0.98] group">
+<span class="absolute inset-0 bg-white/20 opacity-0 transition-opacity group-hover:opacity-100"></span>
+<span class="text-lg font-bold">Confirm Ride</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<!-- Safe Area Spacer for iOS Home Indicator -->
+<div class="h-6 w-full"></div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaxiGo - Welcome</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased">
+<!-- Main Container -->
+<div class="relative flex h-screen w-full flex-col overflow-hidden bg-background-dark">
+<!-- Background Image Layer -->
+<div class="absolute inset-0 z-0">
+<img alt="City street at night with blurry car lights in motion" class="h-full w-full object-cover object-center opacity-80" data-alt="City street at night with blurry car lights in motion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARM6cMTvAlvaZg521iIWyQloJa2K9WFxhlfa9wpY3MNnb5xoJ5QJAbfpEIE_mLhCCje5A-btD9kvzykm3sfQrBI_N5wvdVHbVPtvglsFsZ2aoke4EUodSrpM91tdT6ag90jVGKsgKL_lyAJOgJDCVqByIG2Q-beXoVYh8lDNZftjhgxHciGIe3T7F6eyNZb07aajZsd-XFzB7_WEoup6qJnmxATtMC6IFpbao4aogtNDTwNHAMVxJ9kpRJbnNuRLrdDPblUdD-NXIw"/>
+<!-- Gradient Overlay for Readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/40 via-background-dark/70 to-background-dark/95"></div>
+</div>
+<!-- Content Layer -->
+<div class="relative z-10 flex h-full w-full flex-col justify-between p-6 pb-10 pt-16">
+<!-- Top Section: Branding -->
+<div class="flex flex-col items-center justify-center flex-grow pt-10">
+<!-- Logo Container -->
+<div class="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-4xl text-white">local_taxi</span>
+</div>
+<!-- Headline -->
+<h1 class="text-center text-[40px] font-extrabold leading-tight tracking-tight text-white drop-shadow-sm">
+                    TaxiGo
+                </h1>
+<!-- Subheading -->
+<p class="mt-2 text-center text-lg font-medium text-gray-200 opacity-90">
+                    Safe. Fast. Everywhere.
+                </p>
+</div>
+<!-- Bottom Section: Actions -->
+<div class="flex w-full flex-col items-center gap-4">
+<!-- Primary Button -->
+<button class="flex h-14 w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-primary px-5 text-white shadow-lg shadow-primary/20 transition-transform active:scale-[0.98]">
+<span class="text-lg font-bold tracking-[0.015em]">Get Started</span>
+</button>
+<!-- Secondary Link -->
+<p class="mt-2 text-center text-sm font-normal text-[#9dabb9]">
+                    Already have an account? 
+                    <a class="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-all" href="#">Sign In</a>
+</p>
+</div>
+</div>
+</div>
+</body></html>
